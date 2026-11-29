@@ -47,9 +47,9 @@ python -m http.server 8000
 - การ์ดที่ใช้ `grid-column: span N` จะถูกจำกัดไม่ให้เกินจำนวนคอลัมน์ของ viewport นั้น ๆ เพื่อไม่ให้เกิด implicit column
 - คลาสทั้งหมดมี prefix เพื่อไม่ให้ชนกับ CSS ของโปรเจกต์ที่มีอยู่
 
-## Related project
+## Related projects
 
-Part of the **TSignature CSS Studio** series — see also *CSS Element Studio* (link to be added).
+Part of the **TSignature CSS Studio** series — browse more tools on [GitHub](https://github.com/TSig057).
 
 ---
 
