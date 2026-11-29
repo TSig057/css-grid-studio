@@ -19,7 +19,7 @@
 - **6 Preset สำเร็จรูป** — Featured Grid, Bento Dashboard, Split Layout, Full Page Layout, Masonry Gallery, KPI Dashboard
 - **หลายโหมด Grid** — Uniform, Split (`fr`/`px`), Bento (span/order), `grid-template-areas`, Masonry และ KPI
 - **จัดการการ์ดโต้ตอบได้** — เพิ่ม/ลบการ์ด คลิกเลือกการ์ดเพื่อปรับ `grid-column`, `grid-row` และ `order`
-- **ออกแบบการ์ด** — สีพื้นหลัง/ตัวอักษร/เส้นขอบ/เงา, border-radius, padding, ฟอนต์, จัดชิดข้อความ และเอฟเฟกต์Hover
+- **ออกแบบการ์ด** — สีพื้นหลัง/ตัวอักษร/เส้นขอบ/เงา, border-radius, padding, ฟอนต์, จัดชิดข้อความ และเอฟเฟกต์ Hover
 - **เนื้อหาจำลอง 7 แบบ** — กล่องตัวเลข, สินค้า, บทความ, สถิติ, อสังหาริมทรัพย์, งาน และแผนราคา
 - **ทดสอบหน้าจอ** — จำลอง Desktop (100%) / Tablet (768px) / Mobile (375px) ตั้งค่าตาม Breakpoint ได้แยกกัน
 - **ส่งออกโค้ดคู่ HTML + CSS** — เลือกแบบ Vanilla หรือ CSS Variables พร้อมปุ่ม Copy
