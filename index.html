@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Grid & Card Layout Studio</title>
+  <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-icon">⚡</span>
+        <span class="brand-name" data-i18n="brand">CSS Grid & Card Layout Studio</span>
+      </div>
+
+      <div class="header-center">
+        <div class="lang-switch" role="radiogroup" aria-label="Language" data-i18n-aria="language">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="th">TH</button>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn-icon" id="themeToggle" aria-label="สลับธีม">🌙</button>
+        <a href="#" class="btn-outline" id="presetsBtn" data-i18n="presets">Presets</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-body">
+    <!-- Left: Control Panel -->
+    <aside class="control-panel">
+      <h3 class="panel-title" data-i18n="designControls">Design Controls</h3>
+
+      <!-- Presets -->
+      <section class="panel-section">
+        <h4 class="section-title" data-i18n="presetsSection">Presets</h4>
+        <div class="field-group">
+          <label class="field-label" data-i18n="selectPreset">Select Preset</label>
+          <select id="presetSelect">
+            <option value="uniform" data-i18n="preset_uniform">Featured Grid</option>
+            <option value="bento" data-i18n="preset_bento">Bento Dashboard</option>
+            <option value="split" data-i18n="preset_split">Split Layout</option>
+            <option value="page" data-i18n="preset_page">Full Page Layout</option>
+            <option value="masonry" data-i18n="preset_masonry">Masonry Gallery</option>
+            <option value="kpi" data-i18n="preset_kpi">KPI Dashboard</option>
+          </select>
+          <button type="button" class="btn btn-apply" id="applyPreset" data-i18n="applyPreset">Apply Preset</button>
+        </div>
+        <div class="field-group" id="contentTypeGroup">
+          <label class="field-label" data-i18n="contentType">Card Content Type</label>
+          <select id="contentType">
+            <option value="empty" data-i18n="content_empty">Empty number boxes</option>
+            <option value="product" data-i18n="content_product">Product cards</option>
+            <option value="article" data-i18n="content_article">Article cards</option>
+            <option value="stats" data-i18n="content_stats">Dashboard stats</option>
+            <option value="realestate" data-i18n="content_realestate">Real estate</option>
+            <option value="job" data-i18n="content_job">Job listings</option>
+            <option value="pricing" data-i18n="content_pricing">Pricing plans</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Class Naming System -->
+      <section class="panel-section">
+        <h4 class="section-title" data-i18n="namingSystem">Class Naming System</h4>
+        <div class="field-group">
+          <label class="field-label" data-i18n="classPrefix">Class Prefix</label>
+          <input type="text" id="classPrefix" value="ts-" maxlength="20" placeholder="e.g. ts-">
+          <small class="field-hint" data-i18n="prefixHint">Prefix to prevent class name conflicts with existing CSS</small>
+        </div>
+        <div class="field-group">
+          <label class="field-label" data-i18n="containerClass">Grid Container Class</label>
+          <input type="text" id="classContainer" value="grid-layout" maxlength="40">
+        </div>
+        <div class="field-group">
+          <label class="field-label" data-i18n="cardClass">Card Item Class</label>
+          <input type="text" id="classCard" value="grid-card" maxlength="40">
+        </div>
+        <div class="field-group">
+          <label class="field-label" data-i18n="featuredClass">Featured Card Class</label>
+          <input type="text" id="classFeatured" value="grid-card--wide" maxlength="40">
+        </div>
+        <div class="field-group">
+          <label class="field-label" data-i18n="namingConvention">Naming Convention</label>
+          <div class="toggle-group" role="radiogroup" aria-label="Naming Convention">
+            <button type="button" class="toggle-btn active" data-mode="standard" data-i18n="namingStandard">Standard</button>
+            <button type="button" class="toggle-btn" data-mode="bem" data-i18n="namingBEM">BEM</button>
+          </div>
+          <small class="field-hint" data-i18n="namingHint">Standard: .grid-card &nbsp;|&nbsp; BEM: .grid-layout__card</small>
+        </div>
+      </section>
+
+      <!-- Grid Mode -->
+      <section class="panel-section">
+        <h4 class="section-title" data-i18n="gridMode">Grid Structure Mode</h4>
+        <div class="mode-group" role="radiogroup" aria-label="Grid Mode">
+          <button type="button" class="mode-btn active" data-mode="uniform" data-i18n="modeUniform">Uniform Cards</button>
+          <button type="button" class="mode-btn" data-mode="split" data-i18n="modeSplit">Split Layout</button>
+          <button type="button" class="mode-btn" data-mode="bento" data-i18n="modeBento">Bento Grid</button>
+          <button type="button" class="mode-btn" data-mode="page" data-i18n="modePage">Page Layout</button>
+        </div>
+      </section>
+
+      <!-- Grid Controls (แสดงตามโหมด) -->
+      <section class="panel-section" id="gridControls">
+        <h4 class="section-title" data-i18n="gridDetails">Grid Details</h4>
+
+        <!-- Column Count / Auto-fit (Uniform / Bento / KPI / Masonry) -->
+        <div class="control-group" data-modes="uniform bento kpi masonry">
+          <div class="field-group">
+            <label class="field-label" data-i18n="colCount">Column Count</label>
+            <div class="range-control">
+              <input type="range" id="colCount" min="1" max="6" value="3">
+              <span id="colCountVal">3 columns</span>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="autoFit"> <span data-i18n="autoFit">Use Auto-fit mode (Responsive)</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Grid Auto Flow (all card grid modes incl. split) -->
+        <div class="control-group" data-modes="uniform split bento kpi masonry">
+          <div class="field-group">
+            <label class="field-label" data-i18n="gridAutoFlow">Grid Auto Flow</label>
+            <select id="gridAutoFlow">
+              <option value="row" data-i18n="gridAutoFlowRow">Row</option>
+              <option value="dense" data-i18n="gridAutoFlowDense">Dense</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Split tracks -->
+        <div class="control-group" data-modes="split">
+          <div class="field-group">
+            <label class="field-label" data-i18n="splitTracks">Column proportions (fr / px)</label>
+            <input type="text" id="splitTracks" value="1fr 2fr" placeholder="e.g. 1fr 2fr">
+            <small class="field-hint" data-i18n="splitHint">Example: 1fr 2fr, 250px 1fr, 1fr 1fr 1fr</small>
+          </div>
+        </div>
+
+        <!-- Page layout tracks -->
+        <div class="control-group" data-modes="page">
+          <div class="field-group">
+            <label class="field-label" data-i18n="pageColTracks">Columns (grid-template-columns)</label>
+            <input type="text" id="pageColTracks" value="240px 1fr" placeholder="e.g. 240px 1fr">
+          </div>
+          <div class="field-group">
+            <label class="field-label" data-i18n="pageRowTracks">Rows (grid-template-rows)</label>
+            <input type="text" id="pageRowTracks" value="80px 1fr 1fr 60px" placeholder="e.g. 80px 1fr 1fr 60px">
+          </div>
+        </div>
+
+        <!-- Gaps (common) -->
+        <div class="control-group" data-modes="uniform split bento kpi masonry">
+          <div class="field-group">
+            <label class="field-label" data-i18n="colGap">Horizontal gap (column-gap)</label>
+            <div class="range-control">
+              <input type="range" id="colGap" min="0" max="40" value="16">
+              <span id="colGapVal">16px</span>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" data-i18n="rowGap">Vertical gap (row-gap)</label>
+            <div class="range-control">
+              <input type="range" id="rowGap" min="0" max="40" value="16">
+              <span id="rowGapVal">16px</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bento / KPI / Masonry spans (เมื่อเลือกการ์ดแล้ว) -->
+        <div class="control-group bento-only hidden" data-modes="bento kpi masonry" id="bentoCardControls">
+          <div class="field-group">
+            <label class="field-label" data-i18n="bentoSelectedCard">Set for selected card</label>
+            <select id="selectedCard" size="1"></select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" data-i18n="bentoColSpan">Column Span</label>
+            <input type="number" id="cardColSpan" min="1" max="6" value="1">
+          </div>
+          <div class="field-group">
+            <label class="field-label" data-i18n="bentoRowSpan">Row Span</label>
+            <input type="number" id="cardRowSpan" min="1" max="6" value="1">
+          </div>
+          <div class="field-group">
+            <label class="field-label" data-i18n="bentoOrder">Order</label>
+            <input type="number" id="cardOrder" min="1" max="20" value="1">
+          </div>
+          <button type="button" class="btn btn-apply" id="applyCardSpan" data-i18n="bentoApply">Apply to this card</button>
+        </div>
+      </section>
+
+      <!-- Responsive Settings (Tablet / Mobile) -->
+      <section class="panel-section">
+        <h4 class="section-title" data-i18n="responsive">Responsive Settings</h4>
+        <p class="field-hint" data-i18n="responsiveSubtitle">Configure grid per device</p>
+        <div class="mode-group" role="radiogroup" aria-label="Responsive breakpoint">
+          <button type="button" class="bp-btn active" data-bp="desktop" data-i18n="bpDesktop">Desktop</button>
+          <button type="button" class="bp-btn" data-bp="tablet" data-i18n="bpTablet">Tablet</button>
+          <button type="button" class="bp-btn" data-bp="mobile" data-i18n="bpMobile">Mobile</button>
+        </div>
+        <div class="field-group" id="respColGroup">
+          <label class="field-label" data-i18n="colCount">Column Count</label>
+          <div class="range-control">
+            <input type="range" id="respColCount" min="1" max="6" value="3">
+            <span id="respColCountVal">3 columns</span>
+          </div>
+        </div>
+        <div class="field-group" id="respAutoFitGroup">
+          <label class="checkbox-label">
+            <input type="checkbox" id="respAutoFit"> <span data-i18n="autoFit">Use Auto-fit mode (Responsive)</span>
+          </label>
+        </div>
+        <div class="field-group">
+          <label class="field-label" data-i18n="colGap">Horizontal gap (column-gap)</label>
+          <div class="range-control">
+            <input type="range" id="respColGap" min="0" max="40" value="16">
+            <span id="respColGapVal">16px</span>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" data-i18n="rowGap">Vertical gap (row-gap)</label>
+          <div class="range-control">
+            <input type="range" id="respRowGap" min="0" max="40" value="16">
+            <span id="respRowGapVal">16px</span>
+          </div>
+        </div>
+        <div class="field-group resp-split" data-modes="split">
+          <label class="field-label" data-i18n="splitTracks">Column proportions (fr / px)</label>
+          <input type="text" id="respSplitTracks" value="1fr 2fr" placeholder="e.g. 1fr 2fr">
+        </div>
+        <div class="field-group resp-page" data-modes="page">
+          <label class="field-label" data-i18n="pageColTracks">Columns (grid-template-columns)</label>
+          <input type="text" id="respPageColTracks" value="240px 1fr" placeholder="e.g. 240px 1fr">
+        </div>
+        <div class="field-group resp-page" data-modes="page">
+          <label class="field-label" data-i18n="pageRowTracks">Rows (grid-template-rows)</label>
+          <input type="text" id="respPageRowTracks" value="80px 1fr 1fr 60px" placeholder="e.g. 80px 1fr 1fr 60px">
+        </div>
+      </section>
+
+      <!-- Card Controls -->
+      <section class="panel-section" id="cardSection">
+        <h4 class="section-title" data-i18n="cardManagement">Card Management</h4>
+        <div class="card-controls">
+          <button type="button" class="btn btn-add" id="addCard" data-i18n="addCard">+ Add Card</button>
+          <button type="button" class="btn btn-remove" id="removeCard" disabled data-i18n="removeCard">- Remove Card</button>
+        </div>
+        <div class="field-group">
+          <label class="field-label" data-i18n="cardCount">Card Count</label>
+          <span id="cardCountDisplay">6 cards</span>
+        </div>
+      </section>
+
+      <!-- Card Style / ออกแบบการ์ด -->
+      <section class="panel-section" id="cardStyleSection">
+        <h4 class="section-title" data-i18n="cardStyle">Card Design</h4>
+
+        <!-- เส้นขอบ -->
+        <div class="control-group">
+          <div class="field-group">
+            <label class="field-label" data-i18n="borderStyle">Border Style</label>
+            <select id="cardBorderStyle">
+              <option value="solid" data-i18n="borderSolid">Solid</option>
+              <option value="dashed" data-i18n="borderDashed">Dashed</option>
+              <option value="dotted" data-i18n="borderDotted">Dotted</option>
+              <option value="double" data-i18n="borderDouble">Double</option>
+              <option value="none" data-i18n="borderNone">None</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" data-i18n="borderWidth">Border width (px)</label>
+            <div class="range-control">
+              <input type="range" id="cardBorderWidth" min="0" max="8" value="1">
+              <span id="cardBorderWidthVal">1px</span>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" data-i18n="borderColor">Border color</label>
+            <input type="color" id="cardBorderColor" value="#e5e7eb">
+          </div>
+          <div class="field-group">
+            <label class="field-label" data-i18n="borderRadius">Border radius (px)</label>
+            <div class="range-control">
+              <input type="range" id="cardBorderRadius" min="0" max="32" value="8">
+              <span id="cardBorderRadiusVal">8px</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- เงา -->
+        <div class="control-group">
+          <div class="field-group">
+            <label class="field-label" data-i18n="shadowLevel">Shadow Level</label>
+            <div class="toggle-group" role="radiogroup" aria-label="Shadow Level">
+              <button type="button" class="shadow-btn active" data-shadow="none" data-i18n="shadowNone">None</button>
+              <button type="button" class="shadow-btn" data-shadow="xs" data-i18n="shadowXs">Extra small (xs)</button>
+              <button type="button" class="shadow-btn" data-shadow="sm" data-i18n="shadowSm">Small (sm)</button>
+              <button type="button" class="shadow-btn" data-shadow="md" data-i18n="shadowMd">Medium (md)</button>
+              <button type="button" class="shadow-btn" data-shadow="lg" data-i18n="shadowLg">Large (lg)</button>
+              <button type="button" class="shadow-btn" data-shadow="xl" data-i18n="shadowXl">Extra large (xl)</button>
+              <button type="button" class="shadow-btn" data-shadow="inner" data-i18n="shadowInner">Inner shadow (inner)</button>
+              <button type="button" class="shadow-btn" data-shadow="glow" data-i18n="shadowGlow">Glow (glow)</button>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" data-i18n="shadowColor">Shadow color</label>
+            <input type="color" id="cardShadowColor" value="#000000">
+          </div>
+        </div>
+
+        <!-- สีพื้นหลังและตัวอักษร -->
+        <div class="control-group">
+          <div class="field-group">
+            <label class="field-label" data-i18n="cardBgColor">Card background color</label>
+            <input type="color" id="cardBgColor" value="#ffffff">
+          </div>
+          <div class="field-group">
+            <label class="field-label" data-i18n="cardTextColor">Text color</label>
+            <input type="color" id="cardTextColor" value="#1f2937">
+          </div>
+          <div class="field-group">
+            <label class="field-label" data-i18n="cardPadding">Padding (px)</label>
+            <div class="range-control">
+              <input type="range" id="cardPadding" min="0" max="48" value="20">
+              <span id="cardPaddingVal">20px</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ฟอนต์และตัวอักษร -->
+        <div class="control-group">
+          <div class="field-group">
+            <label class="field-label" data-i18n="fontFamily">Font family</label>
+            <select id="cardFontFamily">
+              <option value="inherit" data-i18n="fontInherit">System (Inherit)</option>
+              <option value="'Inter', sans-serif" data-i18n="fontInter">Inter</option>
+              <option value="'Prompt', sans-serif" data-i18n="fontPrompt">Prompt (Thai)</option>
+              <option value="'Kanit', sans-serif" data-i18n="fontKanit">Kanit (Thai)</option>
+              <option value="'Sarabun', sans-serif" data-i18n="fontSarabun">Sarabun (Thai)</option>
+              <option value="'Roboto', sans-serif" data-i18n="fontRoboto">Roboto</option>
+              <option value="'Segoe UI', sans-serif" data-i18n="fontSegoe">Segoe UI</option>
+              <option value="monospace" data-i18n="fontMono">Monospace</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" data-i18n="fontSize">Font size (px)</label>
+            <div class="range-control">
+              <input type="range" id="cardFontSize" min="10" max="32" value="14">
+              <span id="cardFontSizeVal">14px</span>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" data-i18n="fontWeight">Font weight</label>
+            <select id="cardFontWeight">
+              <option value="400" data-i18n="fw400">Regular (400)</option>
+              <option value="500" data-i18n="fw500">Medium (500)</option>
+              <option value="600" data-i18n="fw600">Semi-bold (600)</option>
+              <option value="700" data-i18n="fw700">Bold (700)</option>
+              <option value="800" data-i18n="fw800">Extra bold (800)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" data-i18n="textAlign">Text align</label>
+            <div class="toggle-group" role="radiogroup" aria-label="Text Align">
+              <button type="button" class="align-btn active" data-align="left" data-i18n="alignLeft">Left</button>
+              <button type="button" class="align-btn" data-align="center" data-i18n="alignCenter">Center</button>
+              <button type="button" class="align-btn" data-align="right" data-i18n="alignRight">Right</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- เอฟเฟกต์เมื่อชี้เมาส์ -->
+        <div class="control-group">
+          <div class="field-group">
+            <label class="field-label" data-i18n="hoverEffect">Hover Effect</label>
+            <div class="toggle-group" role="radiogroup" aria-label="Hover Effect">
+              <button type="button" class="hover-btn active" data-hover="lift" data-i18n="hoverLift">Lift</button>
+              <button type="button" class="hover-btn" data-hover="scale" data-i18n="hoverScale">Scale</button>
+              <button type="button" class="hover-btn" data-hover="glow" data-i18n="hoverGlow">Glow</button>
+              <button type="button" class="hover-btn" data-hover="border" data-i18n="hoverBorder">Border color change</button>
+              <button type="button" class="hover-btn" data-hover="none" data-i18n="hoverNone">None</button>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" data-i18n="transitionSpeed">Animation speed (ms)</label>
+            <div class="range-control">
+              <input type="range" id="cardTransition" min="50" max="500" value="150">
+              <span id="cardTransitionVal">150ms</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Center: Live Preview -->
+    <main class="preview-area">
+      <div class="preview-header">
+        <span class="preview-label" data-i18n="livePreview">Live Preview</span>
+        <div class="viewport-controls" role="radiogroup" aria-label="Screen size">
+          <button type="button" class="viewport-btn active" data-width="100%" data-i18n="bpDesktop">Desktop</button>
+          <button type="button" class="viewport-btn" data-width="768px" data-i18n="bpTablet">Tablet</button>
+          <button type="button" class="viewport-btn" data-width="375px" data-i18n="bpMobile">Mobile</button>
+        </div>
+      </div>
+      <div class="preview-frame" id="previewFrame">
+        <!-- Grid จะถูกสร้างโดย JavaScript -->
+      </div>
+    </main>
+
+    <!-- Right: Dual Code Exporter -->
+    <aside class="code-panel">
+      <h3 class="panel-title" data-i18n="exportCode">Export Code</h3>
+      <div class="code-tabs">
+        <button type="button" class="tab-btn active" data-tab="html" data-i18n="tabHtml">HTML</button>
+        <button type="button" class="tab-btn" data-tab="css" data-i18n="tabCss">CSS</button>
+      </div>
+      <div class="code-view">
+        <div class="code-toolbar">
+          <span id="codeLangLabel">HTML</span>
+          <button type="button" class="btn-copy" id="copyBtn" data-i18n="copyAll">Copy All</button>
+        </div>
+        <pre><code id="codeOutput">…</code></pre>
+      </div>
+      <div class="css-mode-toggle">
+        <label class="checkbox-label">
+          <input type="checkbox" id="cssVarsMode"> <span data-i18n="cssVars">Use CSS Variables</span>
+        </label>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="app-footer">
+    <p data-i18n="footer">Created by <strong>TSignature</strong> &middot; Open-Source Web Tool &middot; Hosted on GitHub Pages</p>
+  </footer>
+
+  <script src="presets.js?v=4"></script>
+  <script src="script.js?v=4"></script>
+</body>
+</html>
